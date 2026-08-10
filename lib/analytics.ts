@@ -1,0 +1,2 @@
+export type AnalyticsEvent='page_view'|'cta_click'|'form_started'|'form_step_completed'|'lead_submitted'|'quiz_started'|'quiz_completed'|'calculator_completed'|'appointment_scheduled'|'scholarship_form_submitted';
+export function track(event:AnalyticsEvent,properties:Record<string,string|number|boolean>={}){if(typeof window==='undefined')return;window.dispatchEvent(new CustomEvent('legacy:analytics',{detail:{event,properties,timestamp:new Date().toISOString()}}));}
